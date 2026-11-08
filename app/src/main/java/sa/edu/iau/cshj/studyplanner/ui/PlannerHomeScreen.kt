@@ -30,6 +30,7 @@ fun PlannerHomeScreen(
     uiState: PlannerUiState,
     onMarkOneDone: () -> Unit,
     onTaskClick: (String) -> Unit,
+    onPlanTasksClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -50,6 +51,7 @@ fun PlannerHomeScreen(
         uiState.tasks.forEach { title ->
             OutlinedButton(onClick = { onTaskClick(title) }) { Text(title) }
         }
+        Button(onClick = onPlanTasksClick) { Text("Add study tasks") }
     }
 }
 
@@ -63,7 +65,8 @@ private fun PlannerHomeNothingDonePreview() {
                 listOf("Lab 5 report", "Review Compose state", "Read Chapter 4")
             ),
             onMarkOneDone = {},
-            onTaskClick = {}
+            onTaskClick = {},
+            onPlanTasksClick = {}
         )
     }
 }
@@ -78,13 +81,17 @@ private fun PlannerHomeAllDonePreview() {
                 listOf("Lab 5 report", "Review Compose state", "Read Chapter 4")
             ),
             onMarkOneDone = {},
-            onTaskClick = {}
+            onTaskClick = {},
+            onPlanTasksClick = {}
         )
     }
 }
 
 @Composable
-fun PlannerHomeRoute(onTaskClick: (String) -> Unit) {
+fun PlannerHomeRoute(
+    onTaskClick: (String) -> Unit,
+    onPlanTasksClick: () -> Unit
+) {
     var uiState by remember {
         mutableStateOf(
             PlannerUiState(
@@ -101,6 +108,7 @@ fun PlannerHomeRoute(onTaskClick: (String) -> Unit) {
         onMarkOneDone = {
             uiState = uiState.copy(doneTasks = uiState.doneTasks + 1)
         },
-        onTaskClick = onTaskClick
+        onTaskClick = onTaskClick,
+        onPlanTasksClick = onPlanTasksClick
     )
 }
